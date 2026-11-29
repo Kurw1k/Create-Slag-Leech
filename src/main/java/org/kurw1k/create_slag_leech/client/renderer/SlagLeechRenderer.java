@@ -19,7 +19,7 @@ import org.kurw1k.create_slag_leech.client.model.SlagLeechModel;
 import org.kurw1k.create_slag_leech.entity.SlagLeechEntity;
 
 public class SlagLeechRenderer extends MobRenderer<SlagLeechEntity, SlagLeechModel<SlagLeechEntity>> {
-    private static final ResourceLocation TEXTURE =
+    public static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(CreateSlagLeech.MOD_ID, "textures/entity/slag_leech.png");
 
     public SlagLeechRenderer(EntityRendererProvider.Context context) {

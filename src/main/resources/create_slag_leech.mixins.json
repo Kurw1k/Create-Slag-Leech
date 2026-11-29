@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.kurw1k.create_slag_leech.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BasinBlockMixin",
+    "MechanicalPressBlockEntityMixin"
+  ],
+  "client": [
+    "BasinRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "slag_leech_step": {
+    "subtitle": "entity.create_slag_leech.slag_leech.step",
+    "sounds": [
+      { "name": "minecraft:block.slime_block.step", "type": "event", "pitch": 0.65 },
+      { "name": "minecraft:block.honey_block.step", "type": "event", "pitch": 0.75 }
+    ]
+  },
+  "slag_leech_ambient": {
+    "sounds": [
+      { "name": "minecraft:block.mud.step", "type": "event", "pitch": 0.65 }
+    ]
+  },
+  "conveyor_jam": {
+    "subtitle": "entity.create_slag_leech.slag_leech.jam",
+    "sounds": [
+      { "name": "minecraft:block.redstone_torch.burnout", "type": "event", "pitch": 0.8 }
+    ]
+  },
+  "compression_complete": {
+    "subtitle": "entity.create_slag_leech.slag_leech.compression_complete",
+    "sounds": [
+      { "name": "minecraft:block.anvil.land", "type": "event", "pitch": 1.3 }
+    ]
+  }
+}

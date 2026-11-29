@@ -1,0 +1,17 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bait": "create:item/brass_ingot",
+    "particle": "create:block/brass_block"
+  },
+  "elements": [
+    {
+      "from": [3, 3.25, 3],
+      "to": [13, 3.25, 13],
+      "rotation": { "origin": [8, 3.25, 8], "axis": "y", "angle": 22.5 },
+      "faces": {
+        "up": { "uv": [0, 0, 16, 16], "texture": "#bait" }
+      }
+    }
+  ]
+}

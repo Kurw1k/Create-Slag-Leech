@@ -5,5 +5,13 @@
   "item.create_slag_leech.slag_ingot": "Слиток шлака",
   "item.create_slag_leech.liquid_slag_bucket": "Ведро жидкого шлака",
   "block.create_slag_leech.liquid_slag": "Жидкий шлак",
-  "block.create_slag_leech.slag_encased_shaft": "Вал в шлаковом корпусе"
+  "block.create_slag_leech.slag_encased_shaft": "Вал в шлаковом корпусе",
+  "block.create_slag_leech.slag_encased_cogwheel": "Шестерня в шлаковом корпусе",
+  "block.create_slag_leech.slag_encased_large_cogwheel": "Большая шестерня в шлаковом корпусе",
+  "block.create_slag_leech.compression_cup": "Чаша сжатия",
+  "entity.create_slag_leech.slag_leech": "Slag Leech",
+  "entity.create_slag_leech.slag_leech.name": "Slag Leech (Ползущая лужа)",
+  "entity.create_slag_leech.slag_leech.step": "Дрожь",
+  "entity.create_slag_leech.slag_leech.jam": "Зажим конвейера",
+  "entity.create_slag_leech.slag_leech.compression_complete": "Сжатие завершено"
 }

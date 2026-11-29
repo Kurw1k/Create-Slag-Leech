@@ -3,8 +3,10 @@ package org.kurw1k.create_slag_leech;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import org.kurw1k.create_slag_leech.base.CompressionCupBlockEntity;
 import org.kurw1k.create_slag_leech.client.ClientEvents;
 import org.kurw1k.create_slag_leech.entity.SlagLeechEntity;
+import org.kurw1k.create_slag_leech.entity.SoundEvents;
 import org.kurw1k.create_slag_leech.index.*;
 
 @Mod(CreateSlagLeech.MOD_ID)
@@ -19,6 +21,8 @@ public class CreateSlagLeech {
         ModBlockEntityTypes.register(modEventBus);
         ModEntityTypes.register(modEventBus); // <--- Регистрация сущностей
         ModCreativeModeTabs.register(modEventBus);
+        SoundEvents.register(modEventBus);
+        modEventBus.addListener(CompressionCupBlockEntity::registerCupCapabilities);
 
         // Регистрация атрибутов мобов
         modEventBus.addListener(this::registerAttributes);

@@ -1,13 +1,18 @@
 package org.kurw1k.create_slag_leech.index;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -32,8 +37,14 @@ public class ModFluids {
                     .descriptionId("block.create_slag_leech.liquid_slag")
                     .fallDistanceModifier(0.0F)
                     .canExtinguish(false)
-                    .density(1500)
-                    .viscosity(2000)
+                    .canSwim(false) // Нельзя плыть, как в воде
+                    .canDrown(false) // Нет пузырьков воздуха
+                    .density(3000) // Плотность как у лавы
+                    .viscosity(6000) // Вязкость как у лавы (сильно замедляет)
+                    .temperature(1300) // Температура лавы
+                    .lightLevel(15) // Свечение самой жидкости
+                    .pathType(PathType.LAVA) // Мобы будут обходить шлак
+                    .adjacentPathType(null)
                     .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL_LAVA)
                     .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_LAVA)));
 
@@ -43,11 +54,25 @@ public class ModFluids {
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> LIQUID_SLAG_FLOWING = FLUIDS.register("liquid_slag_flowing",
             () -> new BaseFlowingFluid.Flowing(ModFluids.SLAG_FLUID_PROPERTIES));
 
+    // Заменили Blocks.WATER на Blocks.LAVA и добавили логику поджога/урона при касании
     public static final DeferredHolder<Block, LiquidBlock> LIQUID_SLAG_BLOCK = ModBlocks.BLOCKS.register("liquid_slag",
-            () -> new LiquidBlock(LIQUID_SLAG_SOURCE.get(), BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.WATER).noCollission().noLootTable()));
+            () -> new LiquidBlock(LIQUID_SLAG_SOURCE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA)) {
+                @Override
+                protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+                    super.entityInside(state, level, pos, entity);
+                    if (!entity.fireImmune()) {
+                        entity.igniteForSeconds(15);
+                        entity.hurt(level.damageSources().lava(), 4.0F);
+                    }
+                }
+            });
 
+    // Добавили медленную скорость течения (tickRate) и дальность потока (levelDecreasePerBlock) как у лавы
     public static final BaseFlowingFluid.Properties SLAG_FLUID_PROPERTIES = new BaseFlowingFluid.Properties(
             LIQUID_SLAG_TYPE, LIQUID_SLAG_SOURCE, LIQUID_SLAG_FLOWING)
+            .tickRate(30)
+            .levelDecreasePerBlock(2)
+            .explosionResistance(100.0F)
             .bucket(ModItems.LIQUID_SLAG_BUCKET)
             .block(LIQUID_SLAG_BLOCK);
 

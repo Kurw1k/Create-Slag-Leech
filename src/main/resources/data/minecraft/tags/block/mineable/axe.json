@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "create_slag_leech:slag_encased_cogwheel",
+    "create_slag_leech:slag_encased_large_cogwheel"
+  ]
+}

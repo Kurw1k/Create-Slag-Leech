@@ -32,6 +32,18 @@ public class ModItems {
     public static final DeferredItem<BlockItem> SLAG_ENCASED_SHAFT_ITEM = ITEMS.register("slag_encased_shaft",
             () -> new BlockItem(ModBlocks.SLAG_ENCASED_SHAFT.get(), new Item.Properties()));
 
+    public static final DeferredItem<BlockItem> SLAG_ENCASED_COGWHEEL_ITEM = ITEMS.register("slag_encased_cogwheel",
+            () -> new BlockItem(ModBlocks.SLAG_ENCASED_COGWHEEL.get(), new Item.Properties()));
+
+    public static final DeferredItem<BlockItem> SLAG_ENCASED_LARGE_COGWHEEL_ITEM = ITEMS.register("slag_encased_large_cogwheel",
+            () -> new BlockItem(ModBlocks.SLAG_ENCASED_LARGE_COGWHEEL.get(), new Item.Properties()));
+
+    public static final DeferredItem<BlockItem> COMPRESSION_CUP = ITEMS.register("compression_cup",
+            () -> new BlockItem(ModBlocks.COMPRESSION_CUP.get(), new Item.Properties()));
+
+    public static final DeferredItem<Item> CAPTURED_SLAG = ITEMS.register("captured_slag",
+            () -> new Item(new Item.Properties()));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

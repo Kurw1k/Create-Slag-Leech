@@ -22,7 +22,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.LIQUID_SLAG_BUCKET.get());
                         output.accept(ModItems.SLAG_BLOCK_ITEM.get());
                         output.accept(ModItems.SLAG_CASING_ITEM.get());
-                        output.accept(ModItems.SLAG_ENCASED_SHAFT_ITEM.get());
                     })
                     .build());
 

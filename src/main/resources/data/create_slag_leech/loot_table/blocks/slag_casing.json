@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [{ "condition": "minecraft:survives_explosion" }],
+      "entries": [{ "type": "minecraft:item", "name": "create_slag_leech:slag_casing" }]
+    }
+  ],
+  "random_sequence": "create_slag_leech:blocks/slag_casing"
+}

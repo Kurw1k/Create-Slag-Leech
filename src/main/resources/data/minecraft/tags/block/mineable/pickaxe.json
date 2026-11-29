@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "create_slag_leech:compression_cup",
+    "create_slag_leech:slag_casing",
+    "create_slag_leech:slag_encased_shaft",
+    "create_slag_leech:slag_encased_cogwheel",
+    "create_slag_leech:slag_encased_large_cogwheel"
+  ]
+}

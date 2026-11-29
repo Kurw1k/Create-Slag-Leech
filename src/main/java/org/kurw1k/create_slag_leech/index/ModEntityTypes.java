@@ -16,7 +16,7 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<SlagLeechEntity>> SLAG_LEECH =
             ENTITY_TYPES.register("slag_leech", () ->
                     EntityType.Builder.of(SlagLeechEntity::new, MobCategory.MONSTER)
-                            .sized(0.8f, 0.6f) // Размеры хитбокса моба (ширина, высота)
+                            .sized(0.65F, 0.6F) // Лужа помещается между бортиками чаши Create.
                             .build("slag_leech")
             );
 

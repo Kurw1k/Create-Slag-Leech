@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/encased_cogwheel/item",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "1": "minecraft:block/stripped_spruce_log_top",
+    "casing": "create_slag_leech:block/slag_casing",
+    "side": "create_slag_leech:block/slag_casing_cogwheel",
+    "particle": "create_slag_leech:block/slag_casing"
+  }
+}

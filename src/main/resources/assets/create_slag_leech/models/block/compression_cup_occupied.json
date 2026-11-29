@@ -1,0 +1,41 @@
+{
+  "textures": {
+    "slag": "create_slag_leech:block/slag_block",
+    "particle": "#slag"
+  },
+  "elements": [
+    {
+      "from": [2.5, 2, 3],
+      "to": [13.5, 6.5, 13],
+      "faces": {
+        "north": { "texture": "#slag" },
+        "east": { "texture": "#slag" },
+        "south": { "texture": "#slag" },
+        "west": { "texture": "#slag" },
+        "up": { "texture": "#slag" }
+      }
+    },
+    {
+      "from": [4, 6.5, 4],
+      "to": [12, 10.5, 11.5],
+      "faces": {
+        "north": { "texture": "#slag" },
+        "east": { "texture": "#slag" },
+        "south": { "texture": "#slag" },
+        "west": { "texture": "#slag" },
+        "up": { "texture": "#slag" }
+      }
+    },
+    {
+      "from": [6, 10.5, 5],
+      "to": [11, 13, 9.5],
+      "faces": {
+        "north": { "texture": "#slag" },
+        "east": { "texture": "#slag" },
+        "south": { "texture": "#slag" },
+        "west": { "texture": "#slag" },
+        "up": { "texture": "#slag" }
+      }
+    }
+  ]
+}

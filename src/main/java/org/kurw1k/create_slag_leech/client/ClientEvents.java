@@ -1,11 +1,16 @@
 package org.kurw1k.create_slag_leech.client;
 
-import com.simibubi.create.content.kinetics.simpleRelays.BracketedKineticBlockEntityRenderer;
+import com.simibubi.create.content.kinetics.base.ShaftRenderer;
+import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogRenderer;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogVisual;
+import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.kurw1k.create_slag_leech.CreateSlagLeech;
 import org.kurw1k.create_slag_leech.client.model.SlagLeechModel;
@@ -27,12 +32,29 @@ public class ClientEvents {
     }
 
     @SubscribeEvent
+    public static void registerVisuals(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            SimpleBlockEntityVisualizer.builder(ModBlockEntityTypes.SLAG_ENCASED_SHAFT.get())
+                    .factory(SingleAxisRotatingVisual::shaft)
+                    .apply();
+            SimpleBlockEntityVisualizer.builder(ModBlockEntityTypes.SLAG_ENCASED_COGWHEEL.get())
+                    .factory(EncasedCogVisual::small)
+                    .apply();
+            SimpleBlockEntityVisualizer.builder(ModBlockEntityTypes.SLAG_ENCASED_LARGE_COGWHEEL.get())
+                    .factory(EncasedCogVisual::large)
+                    .apply();
+        });
+    }
+
+    @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // Регистрация рендерера для зашитого вала
         event.registerBlockEntityRenderer(
                 ModBlockEntityTypes.SLAG_ENCASED_SHAFT.get(),
-                BracketedKineticBlockEntityRenderer::new
+                ShaftRenderer::new
         );
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.SLAG_ENCASED_COGWHEEL.get(), EncasedCogRenderer::small);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.SLAG_ENCASED_LARGE_COGWHEEL.get(), EncasedCogRenderer::large);
 
         // Регистрация рендерера для нашего моба
         event.registerEntityRenderer(

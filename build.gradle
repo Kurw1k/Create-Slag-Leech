@@ -99,8 +99,22 @@ neoForge {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 
+def createJar = file('libs/create-1.21.1-6.0.10.jar')
+// NeoForge loads these nested jars at runtime; javac needs them on its own classpath.
+def extractCreateCompileDependencies = tasks.register('extractCreateCompileDependencies', Sync) {
+    from(zipTree(createJar)) {
+        include 'META-INF/jarjar/ponder-neoforge-*.jar', 'META-INF/jarjar/Registrate-*.jar', 'META-INF/jarjar/flywheel-*.jar'
+    }
+    into layout.buildDirectory.dir('create-compile-dependencies')
+}
+
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
+    compileOnly fileTree(layout.buildDirectory.dir('create-compile-dependencies')) {
+        include '**/*.jar'
+        builtBy extractCreateCompileDependencies
+    }
+
 
     // Example mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

@@ -1,0 +1,4 @@
+{
+  "parent": "create:block/basin/block_directional",
+  "render_type": "minecraft:cutout"
+}

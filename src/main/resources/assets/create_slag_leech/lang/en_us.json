@@ -5,5 +5,13 @@
   "item.create_slag_leech.slag_ingot": "Slag Ingot",
   "item.create_slag_leech.liquid_slag_bucket": "Slag Bucket",
   "block.create_slag_leech.liquid_slag": "Liquid Slag",
-  "block.create_slag_leech.slag_encased_shaft": "Slag Encased Shaft"
+  "block.create_slag_leech.slag_encased_shaft": "Slag Encased Shaft",
+  "block.create_slag_leech.slag_encased_cogwheel": "Slag Encased Cogwheel",
+  "block.create_slag_leech.slag_encased_large_cogwheel": "Slag Encased Large Cogwheel",
+  "block.create_slag_leech.compression_cup": "Compression Cup",
+  "entity.create_slag_leech.slag_leech": "Slag Leech",
+  "entity.create_slag_leech.slag_leech.name": "Slag Leech (Crawling Puddle)",
+  "entity.create_slag_leech.slag_leech.step": "Squelch",
+  "entity.create_slag_leech.slag_leech.jam": "Conveyor Jam",
+  "entity.create_slag_leech.slag_leech.compression_complete": "Compression Complete"
 }

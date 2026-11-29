@@ -1,0 +1,9 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    { "item": "create_slag_leech:captured_slag" }
+  ],
+  "results": [
+    { "id": "create_slag_leech:slag_block" }
+  ]
+}
