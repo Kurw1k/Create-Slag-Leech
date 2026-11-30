@@ -5,6 +5,7 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.kurw1k.create_slag_leech.CreateSlagLeech;
@@ -43,6 +44,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> CAPTURED_SLAG = ITEMS.register("captured_slag",
             () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<DeferredSpawnEggItem> SLAG_LEECH_SPAWN_EGG = ITEMS.register("slag_leech_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntityTypes.SLAG_LEECH, 0x25272D, 0x526767, new Item.Properties()));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

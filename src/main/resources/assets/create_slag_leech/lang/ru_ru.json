@@ -4,6 +4,7 @@
   "block.create_slag_leech.slag_casing": "Корпус из шлака",
   "item.create_slag_leech.slag_ingot": "Слиток шлака",
   "item.create_slag_leech.liquid_slag_bucket": "Ведро жидкого шлака",
+  "item.create_slag_leech.slag_leech_spawn_egg": "Яйцо призыва шлаковой пиявки",
   "block.create_slag_leech.liquid_slag": "Жидкий шлак",
   "block.create_slag_leech.slag_encased_shaft": "Вал в шлаковом корпусе",
   "block.create_slag_leech.slag_encased_cogwheel": "Шестерня в шлаковом корпусе",

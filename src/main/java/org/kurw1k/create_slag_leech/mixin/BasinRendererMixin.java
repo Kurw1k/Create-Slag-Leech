@@ -43,11 +43,13 @@ abstract class BasinRendererMixin {
         // Та же высота жидкости, что у чаши Create: лужу видно даже при заполнении после захвата.
         float fill = Mth.clamp(basin.getTotalFluidUnits(partialTick) / 2000F, 0F, 1F);
         float height = 0.13F + 0.75F * (1F - (1F - fill) * (1F - fill));
+        var level = basin.getLevel();
+        slagLeech$puddle.setIdlePose(level == null ? 0.0D : level.getGameTime() + (double) partialTick);
         var texture = SlagLeechRenderer.TEXTURE;
         poseStack.pushPose();
         poseStack.translate(0.5D, height, 0.5D);
         poseStack.scale(-0.9F, -1F, 0.9F);
-        poseStack.translate(0, -1.5D, 0);
+        poseStack.translate(0, -SlagLeechModel.BASE_Y, 0);
         slagLeech$puddle.renderToBuffer(poseStack, buffer.getBuffer(slagLeech$puddle.renderType(texture)), light, overlay, -1);
         poseStack.popPose();
 
@@ -57,7 +59,7 @@ abstract class BasinRendererMixin {
         poseStack.mulPose(Axis.ZP.rotationDegrees(24));
         poseStack.scale(0.36F, 0.36F, 0.36F);
         Minecraft.getInstance().getItemRenderer().renderStatic(slagLeech$ingot, ItemDisplayContext.FIXED,
-                light, overlay, poseStack, buffer, basin.getLevel(), 0);
+                light, overlay, poseStack, buffer, level, 0);
         poseStack.popPose();
     }
 }

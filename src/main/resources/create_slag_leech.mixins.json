@@ -5,10 +5,17 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BasinBlockMixin",
+    "BeltBlockEntityMixin",
+    "BeltBlockMixin",
+    "BeltInventoryMixin",
+    "BeltMovementHandlerMixin",
     "MechanicalPressBlockEntityMixin"
   ],
   "client": [
-    "BasinRendererMixin"
+    "BasinRendererMixin",
+    "BeltRendererMixin",
+    "BeltVisualMixin",
+    "BeltVisualRefreshMixin"
   ],
   "injectors": {
     "defaultRequire": 1
