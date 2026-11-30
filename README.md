@@ -1,44 +1,44 @@
 # Create Slag Leech
 
-Дополнение к [Create](https://modrinth.com/mod/create) для Minecraft 1.21.1. Шлаковая пиявка — живая лужа, которая заводится возле фабрик, таскает детали из сундуков и может заклинить механический ремень. Украденное можно вернуть ловушкой из обычной чаши и пресса Create.
+An add-on for [Create](https://modrinth.com/mod/create) on Minecraft 1.21.1. The Slag Leech is a living puddle that spawns near factories, steals items from chests, and can jam mechanical belts. You can recover what it stole with a trap made from a standard Create Basin and Mechanical Press.
 
-## Установка
+## Installation
 
-1. Запусти **Minecraft 1.21.1** с [NeoForge](https://neoforged.net/) и **Java 21**. Мод проверен на **NeoForge 21.1.255** и **Create 6.0.10** для Minecraft 1.21.1.
-2. Установи Create и скачай `create_slag_leech-1.0.jar` со страницы [релиза 1.0](https://github.com/Kurw1k/Create-Slag-Leech/releases/tag/v1.0). Положи оба JAR в папку `mods`.
-3. Для игры на выделенном сервере установи одинаковые версии модов на сервер и клиент.
+1. Use **Minecraft 1.21.1**, [NeoForge](https://neoforged.net/), and **Java 21**. This mod was tested with **NeoForge 21.1.255** and **Create 6.0.10** for Minecraft 1.21.1.
+2. Download [Create](https://modrinth.com/mod/create) and get `create_slag_leech-1.0.jar` from the [1.0 release page](https://github.com/Kurw1k/Create-Slag-Leech/releases/tag/v1.0). Put both JARs in your `mods` folder.
+3. For multiplayer on a dedicated server, install the same versions of both mods on the server and on each client.
 
-## Как это работает
+## How it works
 
-- **Кража.** Пиявка предпочитает доступный механический ремень сундуку, а среди добычи — предметы Create. Чтобы взять груз с ремня, пиявка должна забраться на сам ремень. Она вмещает до 64 предметов, не больше пяти каждого вида. При обычной смерти украденное не выпадает.
-- **Заклинивание.** Лента увлекает пиявку только во время погони за движущимся грузом. В этот момент её иногда затягивает внутрь и шкив начинает искрить. Нажми **ПКМ гаечным ключом Create** по искрящемуся шкиву или прилегающему к нему по оси валу, чтобы освободить пиявку и запустить ленту. Если не чинить, она выберется сама через пять игровых минут, когда рядом будет свободное место.
-- **Фабрики.** Первые попытки естественного спавна начинаются примерно через десять игровых минут после того, как мод обнаружит чанк с не менее чем 12 механизмами Create. Декор не считается, весь ремень считается одним механизмом. Со временем попытки учащаются; если поблизости уже три пиявки, новые естественным путём не появляются. Освещение не мешает спавну, мирная сложность и `doMobSpawning=false` — мешают. Кража и заклинивание учитывают `mobGriefing`.
-- **Шлаковый корпус.** Скрафти его из блока шлака и обтёсанного бревна. Установи ПКМ на вал, малую или большую шестерню. Чтобы снять корпус, нажми **Shift + ПКМ** гаечным ключом.
+- **Theft.** A leech prefers an accessible mechanical belt over a chest and favors Create items. To steal from a belt, it has to climb onto the belt itself. It can carry up to 64 items, with a maximum of five of any one item. Killing it normally won't drop the stolen goods.
+- **Belt jams.** A belt only carries a leech while it's chasing moving cargo. It can get caught inside the belt, jamming it and sending sparks from a pulley. **Right-click with a Create Wrench** on the sparking pulley or the shaft connected along its axis to free the leech and restart the belt. If you leave it alone, the leech escapes after five in-game minutes, provided there is space nearby.
+- **Factories.** Natural spawn attempts begin roughly ten in-game minutes after the mod detects a chunk with at least 12 Create machines. Decorative blocks don't count, and a whole belt counts as one machine. Attempts become more frequent over time, but stop while three leeches are already nearby. Lighting doesn't prevent these spawns; Peaceful difficulty and `doMobSpawning=false` do. Theft and belt jams respect `mobGriefing`.
+- **Slag Casing.** Craft it from a Slag Block and a stripped log. Right-click a shaft, cogwheel, or large cogwheel to apply the casing. **Shift-right-click with a Wrench** to remove it.
 
-### Как вернуть украденное
+### Recovering stolen items
 
-1. Брось **ровно один латунный слиток** в пустую чашу Create без фильтра. Золотистая искра показывает, что приманка активна. Если слитков больше одного, чаша работает как обычно.
-2. Поставь механический пресс Create на два блока выше чаши, оставив между ними один блок воздуха, и подай вращение.
-3. После захвата пиявки у пресса есть **пять игровых минут**, чтобы начать ход. Когда полный ход завершится, ты получишь добычу, латунный слиток и блок шлака. Если опоздать, пиявка убежит с добычей, а приманка пропадёт.
+1. Drop **exactly one Brass Ingot** into an empty, unfiltered Create Basin. A golden spark shows that the bait is active. With more than one ingot, the basin works as usual.
+2. Place a Create Mechanical Press two blocks above the basin, leaving one air block between them, and power it with rotation.
+3. Once a leech is trapped, the press has **five in-game minutes** to start a stroke. When the stroke finishes, you get the stolen items, the Brass Ingot, and a Slag Block. If the press doesn't start in time, the leech escapes with the loot and the bait is lost.
 
-### Быстрая проверка
+### Try it in-game
 
-В творческом режиме найди яйцо шлаковой пиявки в ванильной вкладке **«Яйца призыва»** или выполни команду:
+In Creative mode, find the Slag Leech Spawn Egg in the vanilla **Spawn Eggs** tab, or run:
 
 ```mcfunction
 /summon create_slag_leech:slag_leech ~ ~ ~
 ```
 
-## Сборка из исходников
+## Building from source
 
-Установи JDK 21. Create 6.0.10 для сборки уже лежит в `libs/`.
+Install JDK 21. The Create 6.0.10 dependency used for building is already in `libs/`.
 
 ```bash
-./gradlew build             # JAR в build/libs/
-./gradlew runGameTestServer # игровые тесты
-./gradlew runClient         # клиент для разработки
+./gradlew build             # Build the JAR in build/libs/
+./gradlew runGameTestServer # Run in-game tests
+./gradlew runClient         # Launch the development client
 ```
 
-В Windows PowerShell используй `.\gradlew.bat` вместо `./gradlew`.
+In Windows PowerShell, use `.\gradlew.bat` instead of `./gradlew`.
 
-Лицензия мода: **All Rights Reserved**.
+License: **All Rights Reserved**.
